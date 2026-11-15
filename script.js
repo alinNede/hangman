@@ -1,100 +1,98 @@
-let words = [];
-let selectedWord = [];
-let lives = 7;
-let wordRandomIndex = undefined;
-let nrOfHiddenLetters = undefined;
-let hitPoints = undefined;
+function startHangmanGame() {
+    const words = [
+        "VALNOR", "YESTERDAY", "GETREADY", "GAMEWORKSWITHSPACE", 
+        "PROTOTYPE", "TOW" 
+    ];
+    const hiddenLettersContainer = document.getElementById("word-container");
+    const livesCounterContainer = document.getElementById("lives-count");
+    const playButton = document.getElementById("play-button");
+    const hiddenLettersArray = document.getElementsByClassName("col-blank-underline");
+    const letterInput = document.getElementById("letter-input");
+    let selectedWord = "";
+    let lives = 7;
+    let hitPoints = 0;
 
-let hiddenLettersContainer = document.getElementById("word-container");
-let livesCounterContainer = document.getElementById("lives-count");
-let playButton = document.getElementById("play-button");
-let hiddenLettersArray = undefined;
-
-function initList() {
-    words.push("VALNOR", "SMALL POOL DATA", "I AM FINE", "REPEAT LETTER NOT PENALIZED", 
-                "ANIMATION MISSING", "EAZY WAY OUT", "TO DO");
-}
-
-function selectRandomWord() {
-    wordRandomIndex = Math.floor(Math.random() * words.length);
-    selectedWord = words[wordRandomIndex];
-}
-
-function manifestHiddenLetters() {
-    for (let i = 0; i < nrOfHiddenLetters; ++i) {
-        let underlineCharacter = document.createElement("span");
-        underlineCharacter.className = "col-blank-underline";
-        underlineCharacter.id = "underline";
-        hiddenLettersContainer.appendChild(underlineCharacter);    
+    function selectRandomWord() {
+        const wordRandomIndex = Math.floor(Math.random() * words.length);
+        return words[wordRandomIndex];
     }
-}
 
-function updateLives(number) {
-    lives -= number;
-    livesCounterContainer.textContent = lives;
-}
-
-function initiateGame() {
-    initList();
-    selectRandomWord();
-    nrOfHiddenLetters = selectedWord.length;
-    hitPoints = nrOfHiddenLetters;
-    manifestHiddenLetters();
-    hiddenLettersArray = document.getElementsByClassName("col-blank-underline");
-    updateLives(0);
-}
-
-function getLetter() {
-    return document.getElementById("letter-input").value.toUpperCase();
-}
-
-function checkInput(input) {
-    let result = false;
-    if (selectedWord.includes(input)) {
-        result = true;
-    }
-    return result;
-}
-
-function updateContainer(input) {
-    let index = selectedWord.indexOf(input);
-    do {
-        if (hiddenLettersArray[index].textContent === "") {
-            hiddenLettersArray[index].classList.add("modify");
-            hiddenLettersArray[index].textContent = input;
-            --hitPoints;
+    function manifestHiddenLetters(nrOfHiddenLetters) {
+        for (let i = 0; i < nrOfHiddenLetters; ++i) {
+            const underlineCharacter = document.createElement("span");
+            underlineCharacter.className = "col-blank-underline";
+            hiddenLettersContainer.appendChild(underlineCharacter);    
         }
-        index = selectedWord.indexOf(input, index + 1);
-    } while (index != -1);
-}
+    }
 
-function playGame() {
-    if (lives > 0 && hitPoints > 0) {
-        let input = getLetter();
-        if (input === "") {
-            return;
+    function updateLives(number) {
+        lives -= number;
+        livesCounterContainer.textContent = lives;
+    }
+
+    function getLetter() {
+        return letterInput.value.toUpperCase();
+    }
+
+    function checkInput(input) {
+        return selectedWord.includes(input);
+    }
+
+    function getMatchIndexArray(input) {
+        const result = [];
+        for (let index = selectedWord.indexOf(input); index != -1;) {
+            result.push(index);
+            index = selectedWord.indexOf(input, index + 1);
         }
-        if (checkInput(input)) {
-            updateContainer(input);
-            // animation
-        } else {
-            updateLives(1);
-            // animation
+        return result;
+    }
+
+    function updateContainer(input) {
+        const matchIndex = getMatchIndexArray(input); 
+        matchIndex.forEach((index) => {
+            if (hiddenLettersArray[index].textContent === "") {
+                hiddenLettersArray[index].classList.add("modify");
+                hiddenLettersArray[index].textContent = input;
+                --hitPoints;
+            }
+        });
+    }
+
+    function endGame() {
+       if (lives <= 0) {
+           document.body.classList.add("lost");
+       } else {
+           document.body.classList.add("win");
+       }    
+    }   
+
+    function playGame() {
+        if (lives > 0 && hitPoints > 0) {
+            const input = getLetter();
+            if (input === "") {
+                return;
+            }
+            if (checkInput(input)) {
+                updateContainer(input);
+            } else {
+                updateLives(1);
+            }
+            letterInput.value = "";
         }
-        document.getElementById("letter-input").value = "";
+        if (lives <= 0 || hitPoints <= 0) {
+            endGame();
+        }
     }
-    if (lives <= 0 || hitPoints <= 0) {
-        endGame();
+
+    function initializeGame() {
+        selectedWord = selectRandomWord();
+        hitPoints = selectedWord.length;
+        manifestHiddenLetters(selectedWord.length);
+        updateLives(0);
     }
+
+    initializeGame();
+    playButton.addEventListener("click", playGame);
 }
 
-function endGame() {
-    if (lives <= 0) {
-        document.body.classList.add("lost");
-    } else {
-        document.body.classList.add("win");
-    }
-}
-
-initiateGame();
-playButton.addEventListener("click", playGame);
+startHangmanGame();
