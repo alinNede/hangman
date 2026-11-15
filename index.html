@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallows</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="costum.css"/>
+</head>
+<body class="p-4">
+    <h2 class="text-center">Gallows</h2>
+    
+    <!-- Hidden word -->
+    <div class="container p-4 mb-3 container-color text-center" id="word-container">
+    </div>
+    
+    <!-- Player info + input box -->
+    <div class="container p-3 container-color">
+        <!-- info -->
+        <div class="player-info d-flex gap-5 mb-4">
+            <svg class="img-align" xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#ff6b6b" class="bi bi-heart-fill" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
+            </svg>
+            <span class="lives-number" id="lives-count"></span>
+        </div>
+        <!-- input box -->
+        <div class="d-flex gap-3">
+            <input type="text"  class="form-control letter-box text-center" maxlength="1" id="letter-input">
+            <button type="button" class="btn btn-success px-5 py-2" id="play-button"></button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
